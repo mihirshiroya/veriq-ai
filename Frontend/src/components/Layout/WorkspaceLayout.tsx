@@ -1,5 +1,5 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { ChevronDown, ChevronRight, KeyRound, LogOut, Menu, PanelLeft, UserRound, X } from 'lucide-react';
+import { ChevronDown, Slash, History, KeyRound, LogOut, Menu, PanelLeft, UserRound, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Button } from '../primitives/button';
@@ -14,7 +14,7 @@ import { canOpenSection, getBreadcrumbs, workspaceGroups } from './workspaceRout
 
 const menuItem = 'flex min-h-10 cursor-pointer items-center gap-3 rounded-sm px-3 text-sm outline-none data-highlighted:bg-muted';
 
-function AccountMenu() {
+function AccountMenu({ compact = false }: { compact?: boolean }) {
   const user = useAppSelector(state => state.auth.user);
   const { logout } = useAuth();
   if (!user) return null;
@@ -22,12 +22,17 @@ function AccountMenu() {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <Button type="button" variant="ghost" className="h-11 gap-2 px-2" aria-label="Account menu">
+        <Button type="button" variant="ghost" className="h-12 gap-2 px-2 md:w-full" aria-label="Account menu">
           <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-secondary text-xs text-primary">
             {user.firstName[0]}{user.lastName[0]}
           </span>
-          <span className="hidden max-w-40 truncate md:block">{user.firstName} {user.lastName}</span>
-          <ChevronDown aria-hidden="true" className="text-muted-foreground" />
+          {!compact && <>
+            <span className="hidden min-w-0 flex-1 text-left md:block">
+              <span className="block truncate">{user.firstName} {user.lastName}</span>
+              <span className="block truncate text-xs text-muted-foreground">{USER_ROLE_LABELS[user.role]}</span>
+            </span>
+            <ChevronDown aria-hidden="true" className="hidden text-muted-foreground md:block" />
+          </>}
         </Button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
@@ -61,7 +66,7 @@ function WorkspaceNavigation({ collapsed, mobileOpen, onNavigate }: { collapsed:
       'workspace-nav min-w-0 bg-workspace text-workspace-foreground md:sticky md:top-0 md:flex md:h-dvh md:flex-col',
       mobileOpen ? 'flex flex-col' : 'hidden',
     )}>
-      <div className="hidden h-16 shrink-0 items-center border-b border-white/10 px-5 md:flex">
+      <div className="hidden h-16 shrink-0 items-center px-5 md:flex">
         <Brand href="/dashboard" compact={collapsed} />
       </div>
       <nav id="workspace-navigation" aria-label="Audit workspace" className="min-h-0 overflow-y-auto px-3 py-4 md:grow">
@@ -97,6 +102,9 @@ function WorkspaceNavigation({ collapsed, mobileOpen, onNavigate }: { collapsed:
           );
         })}
       </nav>
+      <div className="hidden border-t border-border p-2 md:block">
+        <AccountMenu compact={collapsed} />
+      </div>
     </aside>
   );
 }
@@ -108,7 +116,7 @@ export function WorkspaceLayout() {
   const crumbs = getBreadcrumbs(pathname);
 
   return (
-    <div className={cn('min-h-dvh bg-background md:grid', collapsed ? 'md:grid-cols-[4.75rem_minmax(0,1fr)]' : 'md:grid-cols-[15rem_minmax(0,1fr)]')}>
+    <div className={cn('app-frame md:grid', collapsed ? 'md:grid-cols-[4.75rem_minmax(0,1fr)]' : 'md:grid-cols-[clamp(15rem,19vw,19rem)_minmax(0,1fr)]')}>
       <a href="#workspace-main" className="skip-link">Skip to content</a>
       <div className="sticky top-0 z-40 flex h-16 items-center justify-between gap-2 border-b border-border bg-card px-4 md:hidden">
         <Button
@@ -126,7 +134,7 @@ export function WorkspaceLayout() {
         <AccountMenu />
       </div>
       <WorkspaceNavigation collapsed={collapsed} mobileOpen={mobileOpen} onNavigate={() => setMobileOpen(false)} />
-      <div className="min-w-0">
+      <div className="workspace-body min-w-0">
         <header className="flex min-h-11 items-center justify-between gap-3 border-b border-border bg-card px-4 md:sticky md:top-0 md:z-30 md:min-h-16 md:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Button
@@ -143,9 +151,12 @@ export function WorkspaceLayout() {
             </Button>
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                {pathname !== '/dashboard' && <li className="hidden items-center gap-2 text-muted-foreground lg:flex">
+                  <Link to="/dashboard" className="hover:text-foreground">Home</Link><Slash size={12} aria-hidden="true" />
+                </li>}
                 {crumbs.map((crumb, index) => (
                   <li key={crumb.path} className="flex items-center gap-2">
-                    {index > 0 && <ChevronRight aria-hidden="true" size={13} className="text-muted-foreground" />}
+                    {index > 0 && <Slash aria-hidden="true" size={13} className="text-muted-foreground" />}
                     {index === crumbs.length - 1
                       ? <span aria-current="page" className="font-semibold">{crumb.label}</span>
                       : <Link className="text-muted-foreground hover:text-foreground" to={crumb.path}>{crumb.label}</Link>}
@@ -154,9 +165,14 @@ export function WorkspaceLayout() {
               </ol>
             </nav>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex shrink-0 items-center gap-2">
+            {pathname === '/assistant' && (
+              <a href="#assistant-history" className="flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm hover:bg-muted">
+                <History size={15} aria-hidden="true" /> History
+              </a>
+            )}
             <NotificationsMenu />
-            <div className="hidden md:block"><AccountMenu /></div>
+
           </div>
         </header>
         <main id="workspace-main" tabIndex={-1} className="mx-auto w-full max-w-350 px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8">

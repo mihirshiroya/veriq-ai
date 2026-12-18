@@ -28,9 +28,9 @@ export default function Dashboard() {
       <section aria-labelledby="overview-title" className="workspace-feature animate-fade-in rounded-xl px-6 py-9 sm:px-9 sm:py-11 lg:px-12">
         <div className="mb-5 flex items-center gap-2 text-workspace-accent">
           <Layers3 aria-hidden="true" size={17} />
-          <span className="font-mono text-xs tracking-[0.12em] uppercase">Audit workspace</span>
+          <span className="text-sm font-medium text-muted-foreground">Audit workspace</span>
         </div>
-        <h1 id="overview-title" className="text-4xl font-medium tracking-[-0.045em] sm:text-6xl">Overview</h1>
+        <h1 id="overview-title" className="text-4xl font-semibold tracking-tight sm:text-4xl">Overview</h1>
         <p className="mt-4 max-w-95 text-sm leading-relaxed text-workspace-muted sm:text-base">
           {user.firstName}, open the audit sections available to your role and manage your account.
         </p>

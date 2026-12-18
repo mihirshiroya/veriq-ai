@@ -164,7 +164,7 @@ const Security: React.FC = () => {
                         {index === 0 ? 'Current Session' : `Session ${session.id.slice(0, 8)}...`}
                       </span>
                       {index === 0 && (
-                        <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-risk-low/10 text-risk-low">
                           Current
                         </span>
                       )}
@@ -173,7 +173,7 @@ const Security: React.FC = () => {
                       <p>Created: {new Date(session.createdAt).toLocaleString()}</p>
                       <p>Expires: {new Date(session.expiresAt).toLocaleString()}</p>
                       {session.isExpired && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-risk-high/10 text-risk-high">
                           Expired
                         </span>
                       )}
@@ -210,7 +210,7 @@ const Security: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-start">
               <div className="flex-shrink-0">
-                <svg className={`w-5 h-5 mt-0.5 ${user?.isEmailVerified ? 'text-green-500' : 'text-yellow-500'}`} fill="currentColor" viewBox="0 0 20 20">
+                <svg className={`w-5 h-5 mt-0.5 ${user?.isEmailVerified ? 'text-risk-low' : 'text-risk-medium'}`} fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
               </div>
@@ -238,7 +238,7 @@ const Security: React.FC = () => {
 
             <div className="flex items-start">
               <div className="flex-shrink-0">
-                <svg className={`w-5 h-5 mt-0.5 ${user?.isActive ? 'text-green-500' : 'text-red-500'}`} fill="currentColor" viewBox="0 0 20 20">
+                <svg className={`w-5 h-5 mt-0.5 ${user?.isActive ? 'text-risk-low' : 'text-risk-high'}`} fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
               </div>

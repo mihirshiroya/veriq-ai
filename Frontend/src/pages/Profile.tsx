@@ -85,7 +85,7 @@ const Profile: React.FC = () => {
             <p className="text-muted-foreground">{user.email}</p>
             <div className="mt-4 space-y-2">
               <div className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                user.isEmailVerified ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                user.isEmailVerified ? 'bg-risk-low/10 text-risk-low' : 'bg-risk-medium/10 text-risk-medium'
               }`}>
                 {user.isEmailVerified ? 'Email Verified' : 'Email Unverified'}
               </div>

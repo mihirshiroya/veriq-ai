@@ -41,10 +41,10 @@ export default function Login() {
       <section className="workspace-feature animate-fade-in flex min-h-44 flex-col justify-between gap-5 rounded-xl p-6 sm:p-10 lg:min-h-144 lg:p-12">
         <div className="flex items-center gap-2 text-workspace-accent">
           <Fingerprint aria-hidden="true" size={20} />
-          <span className="font-mono text-xs tracking-[0.12em] uppercase">Audit Copilot</span>
+          <span className="text-sm font-medium text-muted-foreground">Audit Copilot</span>
         </div>
         <div>
-          <p className="max-w-md text-3xl font-medium tracking-[-0.04em] sm:text-5xl">Internal audit workspace</p>
+          <p className="max-w-md text-3xl font-semibold tracking-tight sm:text-4xl">Internal audit workspace</p>
           <p className="mt-3 max-w-80 text-sm leading-relaxed text-workspace-muted sm:text-base">Your account determines which audit sections you can open.</p>
         </div>
       </section>

@@ -12,12 +12,12 @@ import { Button } from '../primitives/button';
 import { EmptyState, ErrorState, PageSkeleton } from '../workspace/Feedback';
 
 const CHART = {
-  primary: '#3d6047',
-  high: '#9e322e',
-  medium: '#8b510c',
-  low: '#32613f',
-  grid: '#dfe4dc',
-  axis: '#556054',
+  primary: 'var(--primary)',
+  high: 'var(--risk-high)',
+  medium: 'var(--risk-medium)',
+  low: 'var(--risk-low)',
+  grid: 'var(--border)',
+  axis: 'var(--muted-foreground)',
 };
 
 const monthLabel = new Intl.DateTimeFormat('en-IN', { month: 'short', year: '2-digit' });

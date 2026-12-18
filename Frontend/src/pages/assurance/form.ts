@@ -1,6 +1,6 @@
 import type { FormEvent } from 'react';
 
-export const inputClass = 'w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground';
+export const inputClass = 'w-full min-w-0 rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground';
 export const evidenceTypes = '.pdf,.png,.jpg,.jpeg,.txt,.csv,.xlsx,.docx';
 
 export function label(value: string) {

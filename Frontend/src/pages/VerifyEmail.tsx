@@ -83,9 +83,9 @@ const VerifyEmail: React.FC = () => {
       <div className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-300 place-items-center px-4 py-10 sm:px-8">
         <div className="max-w-md w-full space-y-8">
           <div className="text-center">
-            <div className="mx-auto h-12 w-12 bg-red-100 rounded-lg flex items-center justify-center">
+            <div className="mx-auto h-12 w-12 bg-risk-high/10 rounded-lg flex items-center justify-center">
               <svg
-                className="h-6 w-6 text-red-600"
+                className="h-6 w-6 text-risk-high"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -124,9 +124,9 @@ const VerifyEmail: React.FC = () => {
       <div className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-300 place-items-center px-4 py-10 sm:px-8">
         <div className="max-w-md w-full space-y-8">
           <div className="text-center">
-            <div className="mx-auto h-12 w-12 bg-green-100 rounded-lg flex items-center justify-center">
+            <div className="mx-auto h-12 w-12 bg-risk-low/10 rounded-lg flex items-center justify-center">
               <svg
-                className="h-6 w-6 text-green-600"
+                className="h-6 w-6 text-risk-low"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -180,9 +180,9 @@ const VerifyEmail: React.FC = () => {
     <div className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-300 place-items-center px-4 py-10 sm:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <div className="mx-auto h-12 w-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+          <div className="mx-auto h-12 w-12 bg-risk-medium/10 rounded-lg flex items-center justify-center">
             <svg
-              className="h-6 w-6 text-yellow-600"
+              className="h-6 w-6 text-risk-medium"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

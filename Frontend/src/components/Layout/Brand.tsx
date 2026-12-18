@@ -1,21 +1,12 @@
+import { ScanLine } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-
-export function Mark({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-      {[0, 90, 180, 270].map(angle => (
-        <path key={angle} transform={`rotate(${angle} 16 16)`} d="M1 16A15 15 0 0 1 13.5 1.2L8.6 9v7Z" />
-      ))}
-    </svg>
-  );
-}
 
 export function Brand({ href, compact = false, className }: { href: string; compact?: boolean; className?: string }) {
   return (
     <Link to={href} aria-label="Audit Copilot" className={cn('inline-flex min-w-0 items-center gap-3 rounded-md', className)}>
-      <span className="grid size-7 shrink-0 place-items-center rounded-[7px] bg-[#fa371d] text-white">
-        <Mark />
+      <span className="grid size-9 shrink-0 place-items-center rounded-md bg-brand text-white">
+        <ScanLine aria-hidden="true" size={21} strokeWidth={2} />
       </span>
       {!compact && <span className="truncate text-[17px] font-semibold tracking-tight">Audit Copilot</span>}
     </Link>

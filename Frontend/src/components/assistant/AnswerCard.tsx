@@ -82,7 +82,7 @@ export function AnswerCard({ run }: { run: AgentRun }) {
       )}
       {run.citations.length > 0 && (
         <section aria-label="Sources" className="grid gap-2">
-          <h3 className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">Sources</h3>
+          <h3 className="text-sm font-medium text-muted-foreground">Sources</h3>
           <ol className="grid gap-2">{run.citations.map(citation => <CitationItem key={citation.id} citation={citation} runId={run.id} />)}</ol>
         </section>
       )}
